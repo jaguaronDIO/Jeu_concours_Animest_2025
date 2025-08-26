@@ -320,7 +320,10 @@
                         });
 
                         input.addEventListener('keydown', function(e) {
-                            if (!isMobile) {
+                            if (e.key === 'Backspace' && e.target.value === '') {
+                                e.preventDefault();
+                                moveToPrevious(rowIndex, colIndex);
+                            } else if (!isMobile) {
                                 handleKeyNavigation(e, rowIndex, colIndex);
                             }
                         });
@@ -370,6 +373,42 @@
             ];
 
             return neuromancienPositions.some(pos => pos[0] === row && pos[1] === col);
+        }
+
+        function moveToPrevious(currentRow, currentCol) {
+            // Trouve la case active précédente à gauche
+            let prevCol = currentCol - 1;
+            while (prevCol >= 0 && gridStructure[currentRow][prevCol] === 0) {
+                prevCol--;
+            }
+            
+            if (prevCol >= 0 && gridStructure[currentRow][prevCol] !== 0) {
+                const prevInput = document.querySelector(`input[data-row="${currentRow}"][data-col="${prevCol}"]`);
+                if (prevInput) {
+                    prevInput.focus();
+                    prevInput.value = ''; // Efface la case précédente
+                    if (isMobile) {
+                        prevInput.select();
+                    }
+                }
+            } else {
+                // Si début de ligne, aller à la fin de la ligne précédente
+                for (let r = currentRow - 1; r >= 0; r--) {
+                    for (let c = gridStructure[r].length - 1; c >= 0; c--) {
+                        if (gridStructure[r][c] !== 0) {
+                            const prevInput = document.querySelector(`input[data-row="${r}"][data-col="${c}"]`);
+                            if (prevInput) {
+                                prevInput.focus();
+                                prevInput.value = ''; // Efface la case précédente
+                                if (isMobile) {
+                                    prevInput.select();
+                                }
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         function moveToNext(currentRow, currentCol) {
@@ -428,8 +467,15 @@
                     targetCol = Math.min(gridStructure[row].length - 1, col + 1);
                     break;
                 case 'Backspace':
-                    e.target.value = '';
-                    e.preventDefault();
+                    if (e.target.value === '') {
+                        // Si la case est vide, reculer et effacer la case précédente
+                        e.preventDefault();
+                        moveToPrevious(row, col);
+                    } else {
+                        // Si la case contient du texte, l'effacer seulement
+                        e.target.value = '';
+                        e.preventDefault();
+                    }
                     return;
             }
 
