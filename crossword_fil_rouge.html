@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mots Croisés Cyberpunk</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        .crossword-container {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .crossword-grid {
+            display: inline-block;
+            border: 2px solid #00ff88;
+            background: #000000;
+        }
+
+        .crossword-row {
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .crossword-cell {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ff88;
+            background: #111;
+            transition: all 0.3s ease;
+        }
+
+        .crossword-cell.active {
+            background: #222;
+            border-color: #00ff88;
+        }
+
+        .crossword-cell.highlighted {
+            background: #003322;
+            box-shadow: inset 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .crossword-cell.neuromancien {
+            background: #330000;
+            border-color: #ff0000;
+            box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .crossword-cell.neuromancien input {
+            color: #ff6666;
+        }
+
+        .crossword-cell input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            color: #00ff88;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .crossword-cell input:focus {
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .crossword-cell.empty {
+            background: #000;
+            border-color: #111;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            border-radius: 5px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .reset-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #ff0080, #00ff88);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <h1>MOTS CROISÉS JEU FIL ROUGE</h1>
+    
+    <div class="crossword-container">
+        <div class="crossword-grid" id="crosswordGrid">
+            <!-- La grille sera générée par JavaScript -->
+        </div>
+    </div>
+
+    <div class="instructions">
+        <p><strong>Instructions:</strong> Cliquez sur une case et tapez une lettre.</p>
+        <p><strong>Mot caché :</strong> Les cases en <span style="color: #ff6666;">rouge</span> forment le mot secret!</p>
+        <button class="reset-btn" onclick="resetGrid()">RESET GRILLE</button>
+    </div>
+
+    <script>
+        // Structure de la grille basée sur l'image
+        const gridStructure = [
+            [0,0,0,0,0,'U','N','I','V','E','R','S',0,0,0],
+            [0,0,0,'C','Y','B','E','R','P','U','N','K',0,0,0],
+            [0,0,'C','I','R','C','U','I','T',0,0,0,0,0,0],
+            [0,0,0,0,'C','O','R','P','O','R','A','T','I','O','N'],
+            [0,0,'D','Y','S','T','O','P','I','E',0,0,0,0,0],
+            [0,0,0,0,0,0,'M','A','C','H','I','N','E',0,0],
+            [0,0,0,'U','R','B','A','I','N',0,0,0,0,0,0],
+            [0,0,'O','R','D','I','N','A','T','E','U','R',0,0,0],
+            ['A','R','T','I','F','I','C','I','E','L',0,0,0,0,0],
+            [0,0,0,0,0,0,'I','M','P','L','A','N','T',0,0],
+            [0,0,0,'R','E','S','E','A','U',0,0,0,0,0,0],
+            [0,0,'T','E','C','H','N','O','L','O','G','I','E',0,0]
+        ];
+
+        function createGrid() {
+            const gridContainer = document.getElementById('crosswordGrid');
+            gridContainer.innerHTML = '';
+
+            gridStructure.forEach((row, rowIndex) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'crossword-row';
+
+                row.forEach((cell, colIndex) => {
+                    const cellDiv = document.createElement('div');
+                    cellDiv.className = 'crossword-cell';
+                    
+                    if (cell === 0) {
+                        cellDiv.classList.add('empty');
+                    } else {
+                        cellDiv.classList.add('active');
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.maxLength = 1;
+                        input.setAttribute('data-row', rowIndex);
+                        input.setAttribute('data-col', colIndex);
+                        
+                        input.addEventListener('input', function(e) {
+                            const value = e.target.value.toUpperCase();
+                            if (value.match(/[A-Z]/)) {
+                                e.target.value = value;
+                                moveToNext(rowIndex, colIndex);
+                            } else {
+                                e.target.value = '';
+                            }
+                        });
+
+                        input.addEventListener('keydown', function(e) {
+                            handleKeyNavigation(e, rowIndex, colIndex);
+                        });
+
+                        input.addEventListener('focus', function() {
+                            highlightWord(rowIndex, colIndex);
+                        });
+
+                        // Marquer les cases du mot NEUROMANCIEN en rouge
+                        if (isNeuromancienCell(rowIndex, colIndex)) {
+                            cellDiv.classList.add('neuromancien');
+                        }
+
+                        cellDiv.appendChild(input);
+                    }
+                    
+                    rowDiv.appendChild(cellDiv);
+                });
+
+                gridContainer.appendChild(rowDiv);
+            });
+        }
+
+        function isNeuromancienCell(row, col) {
+            // Vérifier si la cellule fait partie du mot NEUROMANCIEN
+            // En regardant l'image, NEUROMANCIEN semble être formé en prenant la colonne du milieu
+            // Coordonnées approximatives basées sur l'analyse de l'image
+            const neuromancienPositions = [
+                [0, 6], // N
+                [1, 6], // E
+                [2, 6], // U
+                [3, 6], // R
+                [4, 6], // O
+                [5, 6], // M
+                [6, 6], // A
+                [7, 6], // N 
+                [8, 6], // C
+                [9, 6], // I
+                [10, 6], // E 
+                [11, 6]  // N 
+            ];
+
+            return neuromancienPositions.some(pos => pos[0] === row && pos[1] === col);
+        }
+
+        function moveToNext(currentRow, currentCol) {
+            // Trouve la prochaine case active à droite
+            let nextCol = currentCol + 1;
+            while (nextCol < gridStructure[currentRow].length && gridStructure[currentRow][nextCol] === 0) {
+                nextCol++;
+            }
+            
+            if (nextCol < gridStructure[currentRow].length && gridStructure[currentRow][nextCol] !== 0) {
+                const nextInput = document.querySelector(`input[data-row="${currentRow}"][data-col="${nextCol}"]`);
+                if (nextInput) {
+                    nextInput.focus();
+                }
+            }
+        }
+
+        function handleKeyNavigation(e, row, col) {
+            let targetRow = row;
+            let targetCol = col;
+
+            switch(e.key) {
+                case 'ArrowUp':
+                    e.preventDefault();
+                    targetRow = Math.max(0, row - 1);
+                    break;
+                case 'ArrowDown':
+                    e.preventDefault();
+                    targetRow = Math.min(gridStructure.length - 1, row + 1);
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    targetCol = Math.max(0, col - 1);
+                    break;
+                case 'ArrowRight':
+                    e.preventDefault();
+                    targetCol = Math.min(gridStructure[row].length - 1, col + 1);
+                    break;
+                case 'Backspace':
+                    e.target.value = '';
+                    e.preventDefault();
+                    return;
+            }
+
+            // Trouve la case active la plus proche
+            while (targetRow >= 0 && targetRow < gridStructure.length && 
+                   targetCol >= 0 && targetCol < gridStructure[targetRow].length) {
+                if (gridStructure[targetRow][targetCol] !== 0) {
+                    const targetInput = document.querySelector(`input[data-row="${targetRow}"][data-col="${targetCol}"]`);
+                    if (targetInput) {
+                        targetInput.focus();
+                        break;
+                    }
+                }
+                
+                // Si pas trouvé, continue dans la direction
+                if (e.key === 'ArrowUp') targetRow--;
+                else if (e.key === 'ArrowDown') targetRow++;
+                else if (e.key === 'ArrowLeft') targetCol--;
+                else if (e.key === 'ArrowRight') targetCol++;
+                else break;
+            }
+        }
+
+        function highlightWord(row, col) {
+            // Retire tous les highlights
+            document.querySelectorAll('.crossword-cell').forEach(cell => {
+                cell.classList.remove('highlighted');
+            });
+
+            // Highlight la ligne horizontale
+            for (let c = 0; c < gridStructure[row].length; c++) {
+                if (gridStructure[row][c] !== 0) {
+                    const cell = document.querySelector(`input[data-row="${row}"][data-col="${c}"]`);
+                    if (cell) {
+                        cell.parentElement.classList.add('highlighted');
+                    }
+                }
+            }
+
+            // Highlight la colonne verticale
+            for (let r = 0; r < gridStructure.length; r++) {
+                if (col < gridStructure[r].length && gridStructure[r][col] !== 0) {
+                    const cell = document.querySelector(`input[data-row="${r}"][data-col="${col}"]`);
+                    if (cell) {
+                        cell.parentElement.classList.add('highlighted');
+                    }
+                }
+            }
+        }
+
+        function resetGrid() {
+            document.querySelectorAll('input').forEach(input => {
+                input.value = '';
+            });
+            document.querySelectorAll('.crossword-cell').forEach(cell => {
+                cell.classList.remove('highlighted');
+            });
+        }
+
+        // Initialiser la grille au chargement
+        window.addEventListener('load', createGrid);
+    </script>
+</body>
+</html>
