@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mots Croisés Cyberpunk</title>
+    <title>Mots Croisés Jeu Fil Rouge </title>
     <style>
       body {
         font-family: "Courier New", monospace;
@@ -21,7 +21,7 @@
         position: relative;
       }
 
-      /* Animation de fond dégradé */
+      /* Animation de fond dÃ©gradÃ© */
       @keyframes gradientShift {
         0% {
           background-position: 0% 50%;
@@ -34,7 +34,7 @@
         }
       }
 
-      /* Motifs de circuits en arrière-plan */
+      /* Motifs de circuits en arriÃ¨re-plan */
       body::before {
         content: "";
         position: fixed;
@@ -109,6 +109,153 @@
         }
       }
 
+      /* Styles pour la description du jeu */
+      .game-description {
+        margin: 20px 0;
+        width: 100%;
+        max-width: 95vw;
+        display: flex;
+        justify-content: center;
+      }
+
+      .description-box {
+        background: rgba(139, 26, 137, 0.9);
+        border: 2px solid #e879f9;
+        border-radius: 15px;
+        padding: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 40px rgba(232, 121, 249, 0.4),
+          inset 0 0 20px rgba(168, 85, 247, 0.2);
+        text-align: center;
+        max-width: 800px;
+        animation: subtleGlow 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes subtleGlow {
+        from {
+          box-shadow: 0 0 40px rgba(232, 121, 249, 0.4),
+            inset 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+        to {
+          box-shadow: 0 0 50px rgba(232, 121, 249, 0.5),
+            inset 0 0 25px rgba(168, 85, 247, 0.3);
+        }
+      }
+
+      .description-box h2 {
+        color: #e879f9;
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+        margin-bottom: 15px;
+        text-shadow: 0 0 15px #c084fc;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .description-box p {
+        font-size: clamp(14px, 3vw, 16px);
+        line-height: 1.6;
+        margin-bottom: 12px;
+        color: #f8fafc;
+      }
+
+      .description-box strong {
+        color: #f0abfc;
+        text-shadow: 0 0 8px #e879f9;
+      }
+
+      .call-to-action {
+        color: #fbbf24 !important;
+        font-weight: bold;
+        font-size: clamp(16px, 4vw, 18px) !important;
+        text-shadow: 0 0 10px #f59e0b;
+        margin-top: 15px !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Styles pour la section énigmes */
+      .enigmas-section {
+        margin: 20px 0;
+        padding: 20px;
+        background: rgba(139, 26, 137, 0.8);
+        border: 2px solid #c084fc;
+        border-radius: 12px;
+        max-width: 95vw;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 0 30px rgba(192, 132, 252, 0.3);
+      }
+
+      .enigmas-section h3 {
+        color: #e879f9;
+        text-align: center;
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+        margin-bottom: 20px;
+        text-shadow: 0 0 15px #c084fc;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .enigmas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .enigma-item {
+        background: rgba(30, 30, 30, 0.8);
+        border: 1px solid #7c3aed;
+        border-radius: 8px;
+        padding: 12px 15px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .enigma-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(232, 121, 249, 0.1),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .enigma-item:hover {
+        border-color: #e879f9;
+        box-shadow: 0 0 15px rgba(232, 121, 249, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .enigma-item:hover::before {
+        left: 100%;
+      }
+
+      .enigma-number {
+        color: #fbbf24;
+        font-weight: bold;
+        margin-right: 10px;
+        font-size: clamp(14px, 3vw, 16px);
+        text-shadow: 0 0 8px #f59e0b;
+        min-width: 25px;
+      }
+
+      .enigma-text {
+        color: #f8fafc;
+        font-size: clamp(14px, 3vw, 16px);
+        flex-grow: 1;
+      }
+
       .crossword-container {
         background: rgba(139, 26, 137, 0.9);
         border: 2px solid #e879f9;
@@ -154,7 +301,7 @@
         position: relative;
       }
 
-      /* Ajout du style pour les numéros de cellule */
+      /* Ajout du style pour les numÃ©ros de cellule */
       .cell-number {
         position: absolute;
         top: 2px;
@@ -276,6 +423,12 @@
         text-shadow: 0 0 8px #e879f9;
       }
 
+      .web-help {
+        font-style: italic;
+        color: #c084fc !important;
+        margin-top: 15px !important;
+      }
+
       .reset-btn {
         margin-top: 20px;
         padding: 15px 30px;
@@ -337,10 +490,29 @@
         transform: translateY(0) scale(0.98);
       }
 
-      /* Adaptations spécifiques pour mobile */
+      /* Adaptations spÃ©cifiques pour mobile */
       @media (max-width: 768px) {
         body {
           padding: 5px;
+        }
+
+        .description-box {
+          padding: 20px 15px;
+          margin: 0 10px;
+        }
+
+        .enigmas-section {
+          padding: 15px;
+          margin: 15px 10px;
+        }
+
+        .enigmas-grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .enigma-item {
+          padding: 10px 12px;
         }
 
         .crossword-container {
@@ -377,6 +549,18 @@
       }
 
       @media (max-width: 480px) {
+        .description-box {
+          padding: 15px 12px;
+        }
+
+        .enigmas-section {
+          padding: 12px;
+        }
+
+        .description-box h2 {
+          font-size: 1.1rem;
+        }
+
         .crossword-cell {
           width: calc((100vw - 40px) / 15);
           height: calc((100vw - 40px) / 15);
@@ -428,9 +612,72 @@
   <body>
     <h1>MOTS CROISÉS JEU FIL ROUGE</h1>
 
+    <div class="game-description">
+      <div class="description-box">
+        <p>Partez à la découverte de la convention en retrouvant tous les mots que <strong>Tanu</strong> a caché par paires !</p>
+        <p>Pour chaque paire, un mot à deviner par une énigme est en évidence, l'autre est caché à proximité (moins de 2 mètres).</p>
+        <p><strong>Trouvez tous les mots pour découvrir le mot mystère en vertical.</strong></p>
+        <p class="call-to-action">À vous de jouer !</p>
+      </div>
+    </div>
+
+    <div class="enigmas-section">
+      <h3>Énigmes & Zones</h3>
+      <div class="enigmas-grid">
+        <div class="enigma-item">
+          <span class="enigma-number">1.</span>
+          <span class="enigma-text">Zone …</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">2.</span>
+          <span class="enigma-text">Zone …</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">3.</span>
+          <span class="enigma-text">Zone …</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">4.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">5.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">6.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">7.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">8.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">9.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">10.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">11.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+        <div class="enigma-item">
+          <span class="enigma-number">12.</span>
+          <span class="enigma-text">Zone ...</span>
+        </div>
+      </div>
+    </div>
+
     <div class="crossword-container">
       <div class="crossword-grid" id="crosswordGrid">
-        <!-- La grille sera générée par JavaScript -->
+        <!-- La grille sera gÃ©nÃ©rÃ©e par JavaScript -->
       </div>
     </div>
 
@@ -449,7 +696,7 @@
     </div>
 
     <script>
-      // Structure de la grille basée sur l'image
+      // Structure de la grille basÃ©e sur l'image
       const gridStructure = [
         [0, 0, 0, 0, 0, "A", "A", "A", "A", "A", "A", "A", 0, 0, 0],
         [0, 0, 0, "A", "A", "A", "A", "A", "A", "A", "A", "A", 0, 0, 0],
@@ -465,10 +712,10 @@
         [0, 0, "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", 0, 0],
       ];
 
-      // Définition des positions de début de mots avec leurs numéros
+      // DÃ©finition des positions de dÃ©but de mots avec leurs numÃ©ros
       const wordStarts = [
         { row: 0, col: 5, number: 1 }, // Premier mot horizontal
-        { row: 1, col: 3, number: 2 }, // Deuxième mot horizontal
+        { row: 1, col: 3, number: 2 }, // DeuxiÃ¨me mot horizontal
         { row: 2, col: 2, number: 3 }, // etc.
         { row: 3, col: 4, number: 4 },
         { row: 4, col: 2, number: 5 },
@@ -500,7 +747,7 @@
             const cellDiv = document.createElement("div");
             cellDiv.className = "crossword-cell";
 
-            // Ajouter le numéro si la cellule est un début de mot
+            // Ajouter le numÃ©ro si la cellule est un dÃ©but de mot
             const wordStart = wordStarts.find(
               (start) => start.row === rowIndex && start.col === colIndex
             );
