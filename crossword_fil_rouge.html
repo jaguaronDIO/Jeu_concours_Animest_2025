@@ -3,13 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mots Croisés Jeu Fil Rouge </title>
+    <title>Mots Croisés Jeu Concours Anim'Est 2025</title>
     <style>
       body {
         font-family: "Courier New", monospace;
         background: linear-gradient(135deg, #8b1a89, #b83dba, #9d4edd);
-        background-size: 400% 400%;
-        animation: gradientShift 8s ease infinite;
         color: #ffffff;
         margin: 0;
         padding: 10px;
@@ -21,75 +19,83 @@
         position: relative;
       }
 
-      /* Animation de fond dÃ©gradÃ© */
-      @keyframes gradientShift {
-        0% {
-          background-position: 0% 50%;
+      /* Animation de fond dégradé - désactivée sur mobile */
+      @media (min-width: 769px) {
+        body {
+          background-size: 400% 400%;
+          animation: gradientShift 8s ease infinite;
         }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
+        
+        @keyframes gradientShift {
+          0% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
         }
       }
 
-      /* Motifs de circuits en arriÃ¨re-plan */
-      body::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: radial-gradient(
-            circle at 20% 50%,
-            transparent 20%,
-            rgba(255, 255, 255, 0.03) 21%,
-            rgba(255, 255, 255, 0.03) 34%,
-            transparent 35%,
-            transparent
-          ),
-          linear-gradient(
-            0deg,
-            transparent 24%,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.05) 26%,
-            transparent 27%,
-            transparent 74%,
-            rgba(255, 255, 255, 0.05) 75%,
-            rgba(255, 255, 255, 0.05) 76%,
-            transparent 77%,
-            transparent
-          ),
-          linear-gradient(
-            90deg,
-            transparent 24%,
-            rgba(255, 255, 255, 0.05) 25%,
-            rgba(255, 255, 255, 0.05) 26%,
-            transparent 27%,
-            transparent 74%,
-            rgba(255, 255, 255, 0.05) 75%,
-            rgba(255, 255, 255, 0.05) 76%,
-            transparent 77%,
-            transparent
-          );
-        background-size: 100px 100px, 50px 50px, 50px 50px;
-        background-position: 0 0, 0 0, 0 0;
-        animation: circuitMove 20s linear infinite;
-        pointer-events: none;
-        z-index: -1;
-      }
-
-      @keyframes circuitMove {
-        0% {
+      /* Motifs de circuits en arrière-plan - désactivés sur mobile */
+      @media (min-width: 769px) {
+        body::before {
+          content: "";
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-image: radial-gradient(
+              circle at 20% 50%,
+              transparent 20%,
+              rgba(255, 255, 255, 0.03) 21%,
+              rgba(255, 255, 255, 0.03) 34%,
+              transparent 35%,
+              transparent
+            ),
+            linear-gradient(
+              0deg,
+              transparent 24%,
+              rgba(255, 255, 255, 0.05) 25%,
+              rgba(255, 255, 255, 0.05) 26%,
+              transparent 27%,
+              transparent 74%,
+              rgba(255, 255, 255, 0.05) 75%,
+              rgba(255, 255, 255, 0.05) 76%,
+              transparent 77%,
+              transparent
+            ),
+            linear-gradient(
+              90deg,
+              transparent 24%,
+              rgba(255, 255, 255, 0.05) 25%,
+              rgba(255, 255, 255, 0.05) 26%,
+              transparent 27%,
+              transparent 74%,
+              rgba(255, 255, 255, 0.05) 75%,
+              rgba(255, 255, 255, 0.05) 76%,
+              transparent 77%,
+              transparent
+            );
+          background-size: 100px 100px, 50px 50px, 50px 50px;
           background-position: 0 0, 0 0, 0 0;
+          animation: circuitMove 20s linear infinite;
+          pointer-events: none;
+          z-index: -1;
         }
-        100% {
-          background-position: 100px 100px, 50px 50px, -50px -50px;
+
+        @keyframes circuitMove {
+          0% {
+            background-position: 0 0, 0 0, 0 0;
+          }
+          100% {
+            background-position: 100px 100px, 50px 50px, -50px -50px;
+          }
         }
       }
-
       h1 {
         color: #e879f9;
         text-shadow: 0 0 20px #c084fc, 0 0 40px #a855f7;
@@ -490,7 +496,7 @@
         transform: translateY(0) scale(0.98);
       }
 
-      /* Adaptations spÃ©cifiques pour mobile */
+      /* Adaptations spécifiques pour mobile */
       @media (max-width: 768px) {
         body {
           padding: 5px;
@@ -610,11 +616,12 @@
     </style>
   </head>
   <body>
-    <h1>MOTS CROISÉS JEU FIL ROUGE</h1>
+    <h1>MOTS CROISÉS JEU CONCOURS ANIM'EST 2025</h1>
 
     <div class="game-description">
       <div class="description-box">
-        <p>Partez à la découverte de la convention en retrouvant tous les mots que <strong>Tanu</strong> a caché par paires !</p>
+        <p>Partez à la découverte de la convention en retrouvant tous les mots que <strong>Tanu</strong> a caché ! </p>
+        <p>Il y a deux mots par zones (par exemple les mots 1 et 2) ils sont donc par "paires". </p>
         <p>Pour chaque paire, un mot à deviner par une énigme est en évidence, l'autre est caché à proximité (moins de 2 mètres).</p>
         <p><strong>Trouvez tous les mots pour découvrir le mot mystère en vertical.</strong></p>
         <p class="call-to-action">À vous de jouer !</p>
@@ -642,7 +649,7 @@
         </div>
         <div class="enigma-item">
           <span class="enigma-number">5.</span>
-          <span class="enigma-text">Zone Grand auditorium</span>
+          <span class="enigma-text">Zone Maid café</span>
         </div>
         <div class="enigma-item">
           <span class="enigma-number">6.</span>
@@ -650,35 +657,35 @@
         </div>
         <div class="enigma-item">
           <span class="enigma-number">7.</span>
-          <span class="enigma-text">Zone 2ème étage</span>
+          <span class="enigma-text">Zone Grand auditorium</span>
         </div>
         <div class="enigma-item">
           <span class="enigma-number">8.</span>
-          <span class="enigma-text">Zone 2ème étage</span>
+          <span class="enigma-text">Activité à réaliser (choix entre concours dessin, Dance Dance Révolution, quiz avec Passion Japon et Jeu avec Five TV) </span>
         </div>
         <div class="enigma-item">
           <span class="enigma-number">9.</span>
-          <span class="enigma-text">Zone Maid Café</span>
+          <span class="enigma-text">Zone 2ème étage</span>
         </div>
         <div class="enigma-item">
           <span class="enigma-number">10.</span>
-          <span class="enigma-text">Zone Maid Café</span>
+          <span class="enigma-text">Zone 2ème étage</span>
         </div>
         <div class="enigma-item">
           <span class="enigma-number">11.</span>
-          <span class="enigma-text">À récupérer au concours dessin</span>
+          <span class="enigma-text">Zone Maid café</span>
         </div>
         <div class="enigma-item">
           <span class="enigma-number">12.</span>
-          <span class="enigma-text">À récupérer au concours dessin</span>
+          <span class="enigma-text">Activité à réaliser (une deuxième parmi celles du mot 8)</span>
         </div>
       </div>
     </div>
 
     <div class="crossword-container">
       <div class="crossword-grid" id="crosswordGrid">
-        <!-- La grille sera gÃ©nÃ©rÃ©e par JavaScript -->
-      </div>
+        <!-- La grille sera générée par JavaScript -->
+      </div>  
     </div>
 
     <div class="instructions">
@@ -692,6 +699,7 @@
         >
         forment le mot secret!
       </p>
+      <p> Une fois le mot trouvé remplissez <a href="https://docs.google.com/forms/d/e/1FAIpQLSesocR1ZPn3eeKloBcPPvLjRrGTOEK_N7Robkq5R95WX2wSIQ/viewform?usp=dialog">ce google form</a> et le tour est joué !</p>
       <button class="reset-btn" onclick="resetGrid()">Reset Grille</button>
     </div>
 
